@@ -34,6 +34,12 @@ SCPN Tokamak Core — CHANGELOG
 
 ### Changed
 
+- The README opens with the group's illustrated header image, described by
+  `docs/assets/repo_header.xmp`, carries the Buy Me a Coffee badge beside
+  GitHub Sponsors and closes with the PROTOSCIENCE, ANULUM and Fortis Studio
+  logos. The owner's brand marks are in `docs/assets/brand/` under
+  `LicenseRef-Owner-Supplied-Emblem`. `docs/assets/generate_header.py` no
+  longer writes `repo_header.png`.
 - `scpn_tokamak_core.observability` is now a package with one module per
   responsibility — vocabulary, catalogue binding, frames, clocks, signals and
   channels, plan composition, record parsing — behind the unchanged public

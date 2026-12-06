@@ -6,7 +6,7 @@
 # Contact: www.anulum.li | protoscience@anulum.li
 # SCPN Tokamak Core — repository header artwork generator
 
-"""Generate the three README header images (1280x640) for this repository.
+"""Generate the two alternative header images (1280x640) for this repository.
 
 Every image is original generated artwork derived from this repository's
 own domain surface — the device configuration model (Miller-parameterised
@@ -17,12 +17,13 @@ only facts backed by the repository itself.
 
 Outputs (written next to this script):
 
-- ``repo_header.png`` — device cross-section with coils, diagnostic
-  sight-lines and the magnetic probe ring (used by ``README.md``).
 - ``repo_header_registry_split.png`` — the two owned registry
   identifiers side by side with their aspect-ratio split.
 - ``repo_header_diagnostics.png`` — synthetic diagnostic channels over
   a shared monotonic time-base with a device-section inset.
+
+The README header image ``repo_header.png`` is supplied artwork, described
+by ``repo_header.xmp``; this script does not write it.
 
 Generation-time tooling only: requires ``numpy`` and ``matplotlib``,
 which are deliberately not part of the pinned development lock. Run as
@@ -68,16 +69,6 @@ def _pyplot() -> Any:
     import matplotlib.pyplot as plt
 
     return plt
-
-
-def _glow_cmap() -> Any:
-    """Build the family glow colormap (deep navy to cyan)."""
-    from matplotlib.colors import LinearSegmentedColormap
-
-    return LinearSegmentedColormap.from_list(
-        "scpn_glow",
-        ["#00050a", "#001428", "#002d55", "#005588", "#0088bb", "#00ccff"],
-    )
 
 
 def miller_boundary(
@@ -190,89 +181,6 @@ def _save(fig: Any, plt: Any, name: str) -> None:
     fig.savefig(target, dpi=DPI, facecolor=BG, bbox_inches="tight", pad_inches=0)
     plt.close(fig)
     print(f"generated {target}")
-
-
-def generate_device_section() -> None:
-    """Generate ``repo_header.png``: the device cross-section artwork."""
-    plt = _pyplot()
-    fig = plt.figure(figsize=(WIDTH_IN, HEIGHT_IN), dpi=DPI, facecolor=BG)
-    ax = _art_axes(fig)
-    major, minor, kappa, delta = 5.0, 2.2, 1.8, 0.45
-
-    grid_r = np.linspace(major - 2.0 * minor, major + 2.0 * minor, 320)
-    grid_z = np.linspace(-kappa * minor * 1.5, kappa * minor * 1.5, 240)
-    mesh_r, mesh_z = np.meshgrid(grid_r, grid_z)
-    rho = np.sqrt(((mesh_r - major) / minor) ** 2 + (mesh_z / (kappa * minor)) ** 2)
-    ax.contourf(
-        mesh_r,
-        mesh_z,
-        np.exp(-rho * 1.6),
-        levels=30,
-        cmap=_glow_cmap(),
-        alpha=0.8,
-    )
-
-    walls = [(1.00, 2.2, 0.95, CYAN), (1.08, 1.4, 0.6, PROBE), (1.16, 1.6, 0.7, STEEL)]
-    for scale, lw, alpha, colour in walls:
-        wall_r, wall_z = miller_boundary(major, minor * scale, kappa, delta)
-        ax.plot(wall_r, wall_z, color=colour, lw=lw, alpha=alpha)
-
-    coil_sites = [
-        (major - 1.55 * minor, 1.35 * kappa * minor),
-        (major + 1.35 * minor, 1.05 * kappa * minor),
-        (major + 1.62 * minor, 0.35 * kappa * minor),
-    ]
-    for coil_r, coil_z in coil_sites:
-        for sign in (+1.0, -1.0):
-            ax.add_patch(
-                plt.Rectangle(
-                    (coil_r - 0.16, sign * coil_z - 0.16),
-                    0.32,
-                    0.32,
-                    fill=False,
-                    ec=MAGENTA,
-                    lw=1.6,
-                    alpha=0.85,
-                )
-            )
-    for stack in range(-3, 4):
-        ax.add_patch(
-            plt.Rectangle(
-                (major - 1.85 * minor - 0.14, stack * 0.62 - 0.25),
-                0.28,
-                0.5,
-                fill=False,
-                ec=MAGENTA,
-                lw=1.2,
-                alpha=0.6,
-            )
-        )
-
-    port_r, port_z = major + 1.72 * minor, 0.5
-    for target in np.linspace(-0.75, 0.75, 7):
-        ax.plot(
-            [port_r, major - 0.9 * minor],
-            [port_z, target * kappa * minor],
-            color="white",
-            lw=0.7,
-            alpha=0.35,
-        )
-    ax.plot(
-        [major + 0.15, major + 0.15],
-        [-1.35 * kappa * minor, 1.35 * kappa * minor],
-        color=CYAN,
-        lw=0.9,
-        alpha=0.45,
-        ls=(0, (6, 3)),
-    )
-
-    ring_r, ring_z = miller_boundary(major, minor * 1.24, kappa, delta, 28)
-    ax.scatter(ring_r, ring_z, s=10, c=PROBE, alpha=0.8, zorder=5)
-    ax.set_xlim(grid_r.min(), grid_r.max())
-    ax.set_ylim(grid_z.min(), grid_z.max())
-
-    _text_panel(fig, "Tokamak Device Configuration Truth")
-    _save(fig, plt, "repo_header.png")
 
 
 def generate_registry_split() -> None:
@@ -465,6 +373,5 @@ def generate_diagnostics_fabric() -> None:
 
 
 if __name__ == "__main__":
-    generate_device_section()
     generate_registry_split()
     generate_diagnostics_fabric()

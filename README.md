@@ -10,7 +10,7 @@ SCPN Tokamak Core — README
 
 <div align="center">
   <img src="docs/assets/repo_header.png"
-       alt="SCPN Tokamak Core — Tokamak Device Configuration Truth">
+       alt="Two toroidal plasma shapes expose nested magnetic surfaces in cross section.">
 </div>
 
 # SCPN Tokamak Core
@@ -23,6 +23,7 @@ SCPN Tokamak Core — README
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](LICENSE)
 [![Commercial license available](https://img.shields.io/badge/Commercial_license-available-success.svg)](mailto:protoscience@anulum.li?subject=SCPN%20Tokamak%20Core%20Commercial%20License)
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/anulum)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-anulum-ffdd00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/anulum)
 
 Governed device-family repository for tokamak fusion systems within the SCPN
 Reactor Systems Research Group. This repository is the designated owner of
@@ -138,6 +139,22 @@ REUSE 3.x (`REUSE.toml`).
 
 Citation metadata is provided in [`CITATION.cff`](CITATION.cff). No release,
 version, or DOI exists yet; cite the repository state you inspected.
+
+<p align="center">
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/protoscience_logo.png" height="44" alt="PROTOSCIENCE">
+  </a>
+  <br><br>
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/anulum_logo.png" height="70" alt="ANULUM">
+  </a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/fortis_studio_logo.jpg" height="70" alt="Fortis Studio">
+  </a>
+  <br>
+  <em>Developed by <a href="https://www.anulum.li">ANULUM</a> / Fortis Studio under PROTOSCIENCE</em>
+</p>
 
 ## Text and data mining reservation
 
