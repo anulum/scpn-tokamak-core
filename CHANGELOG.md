@@ -12,6 +12,8 @@ SCPN Tokamak Core — CHANGELOG
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-06
+
 ### Fixed
 
 - `build_device_cad` raises `CadUnavailableError` when the optional CAD
