@@ -67,6 +67,10 @@ SCPN Tokamak Core — CHANGELOG
 
 ### Added
 
+- Installation and quick-start sections in the README; a test runs the
+  example, compares its output with the README text, checks that every
+  install command names the tag of the declared version and that the
+  hash-locked install builds without build isolation after the build lock.
 - An installed-wheel job in the required CI gate: the wheel is built
   without build isolation from hash-locked `setuptools` and `wheel`
   (`requirements-build.txt`), installed into clean base and CAD

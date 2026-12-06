@@ -99,6 +99,90 @@ Fuel-cycle choices (D-T, D-D, and others) are configuration facets
 of the tokamak family, not separate claims. No capability has reached any
 evidence-maturity state beyond `computational_prototype`.
 
+## Installation
+
+The package needs Python 3.12 or later. It is installed from this
+repository; it is not on PyPI yet.
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install "scpn-tokamak-core @ git+https://github.com/anulum/scpn-tokamak-core.git@v0.1.0"
+```
+
+The optional CAD back-end (B-rep geometry and STEP export) is the `cad`
+extra; it also needs the host's OpenGL utility library (`libglu1-mesa` on
+Debian and Ubuntu):
+
+```bash
+python -m pip install "scpn-tokamak-core[cad] @ git+https://github.com/anulum/scpn-tokamak-core.git@v0.1.0"
+```
+
+For an environment whose every download is checked against a hash, install
+from a checkout of the release tag. The build back-end comes from its own
+hash-locked set first, and both packages are then built without build
+isolation, so pip fetches nothing unhashed:
+
+```bash
+git clone --branch v0.1.0 https://github.com/anulum/scpn-tokamak-core.git
+cd scpn-tokamak-core
+python -m pip install --require-hashes -r requirements-build.txt
+python -m pip install --no-build-isolation --require-hashes -r requirements-kernels.txt
+python -m pip install --no-build-isolation --no-deps .
+```
+
+## Quick start
+
+Validate a synthetic configuration and read its level-0 operating point.
+The parameter set describes no real machine; the registry pin is the one
+this repository binds to.
+
+```python
+from scpn_tokamak_core import configuration_from_record
+from scpn_tokamak_core.physics import level0_physics
+
+record = {
+    "identifier": "conventional_tokamak",
+    "geometry": {
+        "major_radius_m": 3.0,
+        "minor_radius_m": 1.0,
+        "elongation": 1.6,
+        "triangularity": 0.3,
+    },
+    "coils": {
+        "toroidal_field_coil_count": 12,
+        "poloidal_field_coil_count": 6,
+        "has_central_solenoid": True,
+    },
+    "limits": {
+        "plasma_current_ma": 5.0,
+        "toroidal_field_t": 4.0,
+        "safety_factor_floor": 2.0,
+        "greenwald_fraction": 0.8,
+        "flat_top_duration_s": 10.0,
+    },
+    "registry": {
+        "version": "1.0.0",
+        "digest_sha256": "786d9542ce76c56dd7748fa948b17efed6c073525e527ce90e6d5e29a2d00090",
+    },
+}
+configuration = configuration_from_record(record)
+point = level0_physics(configuration).operating_point
+print(configuration.digest_sha256())
+print(f"{point.plasma_volume_m3:.2f} m3, q_cyl {point.cylindrical_safety_factor:.3f}")
+```
+
+It prints the configuration digest, the plasma volume and the cylindrical
+safety factor:
+
+```text
+f0af2cb9ab7f9e61b713e6da76ecf252434fe8638f928a5984edc354b9f41c3f
+94.75 m3, q_cyl 2.373
+```
+
+`tests/test_readme_quick_start.py` runs this example and compares its output
+with the text above.
+
 ## Architecture
 
 The five-surface boundary (governing physics, driver and energy delivery,
