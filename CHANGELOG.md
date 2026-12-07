@@ -14,12 +14,28 @@ SCPN Tokamak Core — CHANGELOG
 
 ### Added
 
+- Supply-chain and CI hardening: every workflow job starts with the pinned
+  egress-hardening step; the security audit scans every requirements lock
+  with osv-scanner and runs the repository's own Semgrep rules
+  (`.semgrep.yml`) in a digest-pinned container without network; pull
+  requests get a dependency review. `tests/test_ci_hardening.py` keeps the
+  arrangement in place.
+- Lint hooks for YAML (yamllint), Markdown (markdownlint-cli2) and TOML
+  (taplo), and a conventional-commit form check at commit-msg beside the
+  trailer check.
 - The Zenodo archive of release 0.1.0 in the README and the citation file:
   a DOI badge for the concept DOI `10.5281/zenodo.24907175`, a citation paragraph naming
   the concept and version DOIs, and both DOIs in `CITATION.cff` (`doi` holds
   the concept DOI, as in the group's other cores).
 - The OpenSSF Scorecard badge, now that the Scorecard workflow publishes its
   result.
+
+### Changed
+
+- Markdown and TOML files follow the new linters: table separator rows carry
+  spaces, e-mail addresses are autolinked, the NOTICE title is a heading,
+  TOML comments are aligned, and the two `Changed` lists of the 0.1.0
+  section are one list (no entry changed).
 
 ## [0.1.0] - 2026-12-06
 
@@ -73,6 +89,15 @@ SCPN Tokamak Core — CHANGELOG
   digest at the commit pinned in `pyproject.toml`. `make lock` regenerates
   the sets; the package itself installs with `--no-deps`. Toolchain, action
   and interpreter pins move to their newest releases.
+
+- Studio portfolio descriptor schema ratified at version 1.1.0 after
+  downstream review, before any consumer adoption (1.0.0 superseded
+  unconsumed): canonical JSON Schema published in-repository with a strict
+  unknown-field policy, explicit source repository, nullable lifecycle
+  evidence pointer, nullable versioned control-intent reference, ratified
+  capability item shape, and a machine-protection object (independent
+  final-veto owner with availability `not_assessed`) replacing the former
+  boolean flag.
 
 ### Added
 
@@ -180,14 +205,3 @@ SCPN Tokamak Core — CHANGELOG
 - Continuous-integration, code-scanning, security-audit, documentation,
   SBOM, pre-commit, and Scorecard workflow definitions (read-only
   permissions; no publication or deployment workflows).
-
-### Changed
-
-- Studio portfolio descriptor schema ratified at version 1.1.0 after
-  downstream review, before any consumer adoption (1.0.0 superseded
-  unconsumed): canonical JSON Schema published in-repository with a strict
-  unknown-field policy, explicit source repository, nullable lifecycle
-  evidence pointer, nullable versioned control-intent reference, ratified
-  capability item shape, and a machine-protection object (independent
-  final-veto owner with availability `not_assessed`) replacing the former
-  boolean flag.

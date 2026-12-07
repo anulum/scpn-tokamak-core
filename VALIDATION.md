@@ -16,7 +16,7 @@ followed by the evidence record of each implemented capability.
 ## Local gates
 
 | Gate | Command | Scope |
-|---|---|---|
+| --- | --- | --- |
 | Lint | `ruff check .` | all Python under `src/`, `tools/`, and `tests/` |
 | Format | `ruff format --check .` | same scope |
 | Typing | `mypy --strict src tools tests` | zero errors, strict mode |
@@ -44,7 +44,7 @@ declared and owned exactly once in the versioned inventory
 verifies locally and in hosted CI.
 
 | Workflow | Purpose |
-|---|---|
+| --- | --- |
 | `ci.yml` | coordinator and stable required gate |
 | `reusable-static-policy.yml` | lint, format, typing, domain policy, workflow guard |
 | `reusable-tests.yml` | tests with complete statement and branch coverage |
@@ -285,7 +285,6 @@ Evidence record of the `device_3d_model` capability
 `docs/adr/0006-device-3d-and-cad-models.md`).
 Consumer contract, written from this repository's own code:
 `docs/DEVICE_3D_MODEL_CONTRACT.md`.
-
 
 What is exercised, all under the 100 % statement-and-branch coverage gate:
 

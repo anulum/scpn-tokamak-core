@@ -79,7 +79,7 @@ final veto on every plant path.
 ## Repository layout
 
 | Path | Role |
-|---|---|
+| --- | --- |
 | `reactor-domain.json` | portable source of project identity and contracts |
 | `studio/portfolio-descriptor.json` | derived Studio descriptor, `not_federated` |
 | `capability-inventory.json` | generated inventory of the implemented capabilities and their maturity |

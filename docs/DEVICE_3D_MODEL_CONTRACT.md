@@ -17,7 +17,7 @@ from the code rather than from a template. Design record:
 ## The two tiers
 
 | Tier | Record | Schema | Built from |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | G1, tessellated | `DeviceModel3D` | `scpn.tokamak-3d-model.v1` 1.0.0 | the library's `geometry` group |
 | G2, B-rep | `DeviceModelCAD` | `scpn.tokamak-cad-model.v1` 1.0.0 | the library's `cad` group |
 
@@ -50,7 +50,7 @@ asserted by building two configurations that differ only in it.
 ## Units and frame
 
 | Quantity | Value |
-|---|---|
+| --- | --- |
 | length | metre |
 | handedness | right |
 | axis | `z` along the axis of the cylindrical periodic equivalent |
@@ -59,7 +59,7 @@ asserted by building two configurations that differ only in it.
 ## The bodies, in this order
 
 | Name | Role | Material token |
-|---|---|---|
+| --- | --- | --- |
 | `plasma_column` | `plasma` | `plasma` |
 | `vacuum_vessel` | `vacuum_boundary` | `vessel_wall` |
 | `toroidal_field_winding` | `coil` | `coil_conductor` |
