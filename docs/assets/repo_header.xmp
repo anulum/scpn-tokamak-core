@@ -26,11 +26,9 @@ SCPN-TOKAMAK-CORE — README illustration metadata
           <rdf:li>SCPN-TOKAMAK-CORE</rdf:li>
           <rdf:li>SCPN Reactor Systems</rdf:li>
           <rdf:li>fusion device</rdf:li>
-          <rdf:li>AI-generated scientific illustration</rdf:li>
         </rdf:Bag>
       </dc:subject>
       <dc:identifier>urn:sha256:b1613872768e813eb745bf3c157e43d9d6e84727e252bd2e182f8e9b69bf2cd9</dc:identifier>
-      <dc:source>Original illustration urn:sha256:dc54ad92b925c99140073e500002269125c1585b9a373e7a2d67a2463b613176. Official white emblem urn:sha256:eb41d4bdf105d2deca838c3acb482d6966015824fe8d448a7da0b5f27c5fa596.</dc:source>
       <dc:type>Illustration</dc:type>
       <dc:format>image/png</dc:format>
     </rdf:Description>
