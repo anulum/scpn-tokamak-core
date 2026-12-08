@@ -32,6 +32,10 @@ SCPN Tokamak Core — CHANGELOG
 
 ### Changed
 
+- The metadata of `docs/assets/repo_header.png` is the house set (title,
+  author, description, copyright and licence, and a comment naming the
+  collection and the repository) instead of the tool and provenance text it
+  carried; the pixel data and every other chunk are unchanged.
 - Markdown and TOML files follow the new linters: table separator rows carry
   spaces, e-mail addresses are autolinked, the NOTICE title is a heading,
   TOML comments are aligned, and the two `Changed` lists of the 0.1.0
